@@ -11,10 +11,10 @@ A API grava os dados em PostgreSQL. Ao registrar uma movimentação, verifica o 
 ## 🛠️ Tecnologias e Ferramentas Utilizadas
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-f7df1e?style=for-the-badge&logo=javascript&logoColor=222)
-![Node.js](https://img.shields.io/badge/Node.js- Runtime-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-Runtime-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-API-404d59?style=for-the-badge&logo=express&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-banco_de_dados-4169e1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-deploy-000?style=for-the-badge&logo=vercel&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169e1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-Deploy-000?style=for-the-badge&logo=vercel&logoColor=white)
 
 ## 🧭 Como o Código Funciona
 
@@ -58,7 +58,7 @@ A API local fica disponível em `http://localhost:3333`. O frontend já aponta p
 
 ### 4️⃣ Publicar
 
-O backend inclui `backend/vercel.json` para deploy na Vercel. Configure o diretório do projeto como `backend` e adicione `DATABASE_URL` nas variáveis de ambiente do projeto Vercel. O frontend é estático e pode ser servido por um host de arquivos estáticos; `frontend/nginx.conf` também define a configuração de Nginx e o proxy `/api/` para um serviço chamado `backend` na porta `3333`.
+O backend inclui `backend/vercel.json` para deploy na Vercel. Configure o diretório do projeto como `backend` e adicione `DATABASE_URL` nas variáveis de ambiente do projeto Vercel. O frontend é estático e pode ser publicado em um serviço de hospedagem de arquivos estáticos.
 
 ## 🎯 Scripts Disponíveis
 
@@ -93,4 +93,4 @@ O cadastro de movimentação recebe `slot_id`, `quantity_removed`, `status` e `e
 
 ---
 
-Desenvolvido para acompanhamento do dispensador AutoDose.
+Projeto desenvolvido como Trabalho de Conclusão de Curso (TCC) em Eletrônica.
