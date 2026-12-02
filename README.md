@@ -26,6 +26,49 @@ A API grava os dados em PostgreSQL. Ao registrar uma movimentação, verifica o 
 
 O firmware executado no dispensador está no repositório [AutoDose](https://github.com/Juan-Foltran/Autodose). Este repositório contém o painel web e a API de acompanhamento.
 
+## 🖥️ Telas do Painel
+
+As capturas abaixo mostram as telas do painel com dados de demonstração.
+
+### Visão geral
+
+A página inicial reúne os horários cadastrados, os compartimentos, o gráfico de retiradas, o estoque atual e as movimentações mais recentes.
+
+![Visão geral com os horários por compartimento](docs/images/visao-geral-horarios.png)
+
+O gráfico resume as unidades registradas no histórico para os últimos 7 ou 30 dias. O painel de estoque compara as quantidades atuais dos medicamentos.
+
+![Gráfico de retiradas e estoque disponível](docs/images/visao-geral-estoque-grafico.png)
+
+Na seção de movimentações recentes, cada registro mostra o medicamento, o compartimento, a quantidade, a data, o horário e o status.
+
+![Movimentações recentes na visão geral](docs/images/visao-geral-movimentacoes.png)
+
+### Medicamentos e horários
+
+A tela de medicamentos exibe os três compartimentos e as quantidades disponíveis.
+
+![Tela de medicamentos](docs/images/medicamentos.png)
+
+A tela de horários organiza as doses cadastradas por compartimento.
+
+![Tela de horários](docs/images/horarios.png)
+
+### Histórico de movimentações
+
+O histórico apresenta os registros em ordem cronológica, com filtros por medicamento, status e período. As cores ajudam a distinguir os tipos de ocorrência:
+
+| Cor do status | Ocorrências | O que indica |
+| :-- | :-- | :-- |
+| Verde | Retirada confirmada; devolução confirmada | A movimentação foi registrada como confirmada. |
+| Vermelho | Retirada não confirmada | A retirada foi registrada como não confirmada. |
+| Amarelo | Retirada fora do horário; dose acima ou abaixo do previsto | A movimentação foi registrada fora do padrão do horário ou da quantidade prevista. |
+| Cinza | Acréscimo desfeito; status desconhecido ou não informado | A movimentação foi desfeita ou não corresponde a um status reconhecido pela interface. |
+
+As cores representam o status informado ao sistema; não comprovam que a pessoa tomou o medicamento. Uma retirada registrada descreve o evento do dispensador, não a ingestão da dose.
+
+![Tela de histórico com status e filtros](docs/images/historico.png)
+
 ## 🚀 Como Executar
 
 ### 1️⃣ Pré-requisitos
