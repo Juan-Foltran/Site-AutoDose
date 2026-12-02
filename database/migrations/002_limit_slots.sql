@@ -1,0 +1,1 @@
+ALTER TABLE slots ADD CONSTRAINT check_limit_id CHECK (id BETWEEN 1 AND 3);

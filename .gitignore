@@ -1,0 +1,18 @@
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+
+# Vercel local project configuration
+.vercel
+
+# Dependencies and generated files
+node_modules/
+dist/
+coverage/
+npm-debug.log*
+
+# Local operating system/editor files
+.DS_Store
+.idea/
+.vscode/

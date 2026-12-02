@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1763c0">
+  <meta name="description" content="Acompanhe os medicamentos, horários e retiradas do seu dispensador AutoDose.">
+  <title>AutoDose · Acompanhamento</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10 4-6 6a7 7 0 0 0 10 10l6-6A7 7 0 0 0 10 4Z"/><path d="m8 8 8 8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7M12 7v5l4 2"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="white"/><circle cx="15" cy="17" r="3" fill="white"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6m-5 5a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 10h9a7 7 0 0 1 0 14M4 10l5-5m-5 5 5 5" transform="translate(0 -3)"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M3 5h18V2H3Zm6 6h6"/></symbol>
+  </svg>
+  <aside class="sidebar" aria-label="Menu principal">
+    <a class="brand" href="#overview" aria-label="AutoDose, visão geral"><img class="brand-logo" src="./images/autodose_logo_3.png" alt="AutoDose — A dose certa." width="575" height="175"></a>
+    <nav class="navigation">
+      <a href="#overview" data-nav="overview" aria-current="page"><svg><use href="#i-grid"/></svg>Visão geral</a>
+      <a href="#medications" data-nav="medications"><svg><use href="#i-pill"/></svg>Medicamentos</a>
+      <a href="#schedules" data-nav="schedules"><svg><use href="#i-clock"/></svg>Horários</a>
+      <a href="#history" data-nav="history"><svg><use href="#i-history"/></svg>Histórico</a>
+    </nav>
+    <div class="sidebar-bottom"><svg class="icon"><use href="#i-info"/></svg><div><strong>Um olhar sobre sua rotina</strong><p>Consulte os registros do seu dispensador em um só lugar.</p></div></div>
+    <div class="sidebar-footer">AutoDose <span>Acompanhamento</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span class="topbar-label">Seu espaço de cuidado</span><div class="connection" id="connection" role="status"><span class="status-dot"></span>Conectando à API</div></header>
+    <main id="main" tabindex="-1">
+      <div class="page-heading"><div><p class="today" id="today"></p><h1 id="page-title">Seu acompanhamento</h1><p id="page-description">Medicamentos, horários e retiradas. Tudo ao seu alcance.</p></div><button class="button button-primary" id="refresh"><svg class="icon"><use href="#i-refresh"/></svg><span>Atualizar dados</span></button></div>
+      <div class="sync-line"><span id="sync-message" role="status">Buscando os registros do dispensador…</span><span id="timezone"></span></div>
+
+      <section class="panel schedule-panel" data-views="overview schedules" aria-labelledby="schedule-title">
+        <div class="section-heading"><div><h2 id="schedule-title">Horários por compartimento</h2><p>Horários cadastrados no seu dispensador</p></div><span class="soft-label"><svg class="icon"><use href="#i-clock"/></svg>Programação</span></div>
+        <div id="schedules-content" aria-live="polite" aria-busy="true"><div class="loading-state">Carregando horários…</div></div>
+      </section>
+
+      <section class="medications-section" data-views="overview medications" aria-labelledby="medications-title">
+        <div class="section-heading"><div><h2 id="medications-title">Seus medicamentos</h2><p>Um lugar para cada medicamento</p></div><span class="muted" id="slot-count">3 compartimentos</span></div>
+        <div id="slots-content" aria-live="polite" aria-busy="true"><div class="loading-state panel">Carregando medicamentos…</div></div>
+      </section>
+
+      <div class="charts-layout" data-views="overview">
+        <section class="panel withdrawals-panel" aria-labelledby="withdrawals-title"><div class="section-heading"><div><h2 id="withdrawals-title">Retiradas ao longo dos dias</h2><p>Quantidade de unidades registradas no histórico</p></div><div class="segmented" role="group" aria-label="Período do gráfico"><button data-days="7" aria-pressed="true">7 dias</button><button data-days="30" aria-pressed="false">30 dias</button></div></div><div id="withdrawals-content" aria-live="polite"><div class="loading-state">Carregando retiradas…</div></div></section>
+        <section class="panel stock-panel" aria-labelledby="stock-title"><div class="section-heading"><div><h2 id="stock-title">Estoque disponível</h2><p>Unidades por medicamento</p></div><svg class="icon muted"><use href="#i-box"/></svg></div><div id="stock-content" aria-live="polite"><div class="loading-state">Carregando estoque…</div></div></section>
+      </div>
+
+      <section class="panel history-panel" data-views="overview history" aria-labelledby="history-title"><div class="section-heading"><div><h2 id="history-title">Movimentações recentes</h2><p>Os registros mais recentes do dispensador</p></div><a href="#history" class="text-link" id="history-link">Ver histórico<svg class="icon"><use href="#i-arrow"/></svg></a><button type="button" class="button button-secondary filter-trigger" id="open-filters" aria-haspopup="dialog" aria-controls="filter-drawer" hidden><svg class="icon"><use href="#i-filter"/></svg>Filtros<span class="filter-badge" id="filter-count" hidden></span></button></div>
+        <div id="history-content" aria-live="polite" aria-busy="true"><div class="loading-state">Carregando histórico…</div></div>
+      </section>
+      <div class="data-note"><svg class="icon"><use href="#i-info"/></svg><p>Os registros mostram retiradas do dispensador. Uma retirada não confirma que o medicamento foi tomado.</p></div>
+      <footer class="page-footer"><span>AutoDose. Mais clareza para acompanhar.</span><span>Atualização automática a cada minuto</span></footer>
+    </main>
+  </div>
+  <dialog class="filter-drawer" id="filter-drawer" aria-labelledby="filter-drawer-title">
+    <header class="filter-drawer-header"><div><h2 id="filter-drawer-title">Filtros</h2><p>Encontre as movimentações que procura.</p></div><button type="button" class="button filter-close" id="close-filters" aria-label="Fechar filtros" autofocus><svg class="icon"><use href="#i-close"/></svg></button></header>
+        <form class="history-filters" id="filters" aria-label="Filtrar movimentações">
+          <div class="filter-drawer-body">
+          <div class="field"><label for="slot-filter">Medicamento</label><select id="slot-filter" name="slot"><option value="">Todos os medicamentos</option></select></div>
+          <div class="field"><label for="status-filter">Status</label><select id="status-filter" name="status"><option value="">Todos os status</option></select></div>
+          <div class="field field-date"><label for="start-filter">Data inicial</label><input type="date" id="start-filter" name="start"></div>
+          <div class="field field-date"><label for="end-filter">Data final</label><input type="date" id="end-filter" name="end" aria-describedby="filter-error"></div>
+          <p class="filter-error" id="filter-error" role="alert" hidden>A data final deve ser igual ou posterior à inicial.</p>
+          </div>
+          <footer class="filter-drawer-footer"><button type="reset" class="button button-clear">Limpar filtros</button><button type="submit" class="button button-primary">Aplicar filtros</button></footer>
+        </form>
+  </dialog>
+</body>
+</html>

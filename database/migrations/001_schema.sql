@@ -1,0 +1,19 @@
+CREATE TABLE slots (
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    slot_name VARCHAR(100) NOT NULL,
+    quantity INTEGER NOT NULL CHECK (quantity >= 0)
+);
+
+CREATE TABLE schedules (
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    slot_id INTEGER NOT NULL REFERENCES slots(id),
+    scheduled_time TIME NOT NULL,
+    dose_quantity INTEGER NOT NULL CHECK (dose_quantity >= 0)
+);
+
+CREATE TABLE history (
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    slot_id INTEGER NOT NULL REFERENCES slots(id),
+    occurred_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    quantity_removed INTEGER NOT NULL   
+)

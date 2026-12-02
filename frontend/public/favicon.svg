@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Logo AutoDose">
+ <defs>
+  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0750b9"/><stop offset=".48" stop-color="#058dcb"/><stop offset="1" stop-color="#08c99d"/></linearGradient>
+  <linearGradient id="capsule" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0959bd"/><stop offset="1" stop-color="#063c9d"/></linearGradient>
+  <linearGradient id="lower" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#087dcf"/><stop offset="1" stop-color="#12a6e7"/></linearGradient>
+  <linearGradient id="circuit" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#06c79c"/><stop offset="1" stop-color="#00bca3"/></linearGradient>
+ </defs>
+ <circle cx="512" cy="512" r="444" fill="none" stroke="url(#ring)" stroke-width="38"/>
+ <!-- Capsule upper half, a rounded tip with a straight dividing edge -->
+ <path d="M374 408 L540 242 A125 125 0 0 1 717 413 L556 574 Z" fill="url(#capsule)"/>
+ <path d="M354 428 L536 610 L406 740 A126 126 0 0 1 228 562 Z" fill="url(#lower)"/>
+ <path d="M425 408 L547 286 Q564 269 579 270" fill="none" stroke="white" stroke-width="19" stroke-linecap="round"/>
+ <!-- Circuit board lines: consistent width and straight diagonal segments -->
+ <g fill="none" stroke="url(#circuit)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M420 865 V737 L505 652"/>
+  <path d="M512 866 V785 L727 570"/>
+  <path d="M601 866 V806 L710 697"/>
+ </g>
+ <g fill="white" stroke="#05c4a2" stroke-width="20"><circle cx="505" cy="652" r="28"/><circle cx="727" cy="570" r="31"/><circle cx="710" cy="697" r="31"/></g>
+ </svg>
