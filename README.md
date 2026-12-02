@@ -24,6 +24,8 @@ A API grava os dados em PostgreSQL. Ao registrar uma movimentação, verifica o 
 - `backend/src/controllers/` valida as requisições; `backend/src/models/` executa as consultas SQL; `backend/src/db/conn.js` cria o pool PostgreSQL usando `DATABASE_URL`.
 - `database/migrations/` contém as alterações de esquema necessárias para slots, agendamentos, histórico, estados dos compartimentos e identificação única de eventos.
 
+O firmware executado no dispensador está no repositório [AutoDose](https://github.com/Juan-Foltran/Autodose). Este repositório contém o painel web e a API de acompanhamento.
+
 ## 🚀 Como Executar
 
 ### 1️⃣ Pré-requisitos
