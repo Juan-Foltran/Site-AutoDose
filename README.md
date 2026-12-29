@@ -26,7 +26,7 @@ A API grava os dados em PostgreSQL. Ao registrar uma movimentação, verifica o 
 
 O firmware executado no dispensador está no repositório [Firmware-Autodose](https://github.com/Juan-Foltran/Firmware-Autodose). Este repositório contém o painel web e a API de acompanhamento.
 
-### Arquitetura do sistema
+## 🏗️ Arquitetura do sistema
 
 - Arquitetura Iot
 
@@ -35,6 +35,13 @@ O firmware executado no dispensador está no repositório [Firmware-Autodose](ht
 - Arquitetura do Website
 
 ![Arquitetura Website](docs/images/Architeture-site-autodose.svg)
+
+
+## 🗃️ Documentação do banco de dados (PostgreSQL)
+
+O diagrama abaixo mostra a estrutura do banco de dados do site da AutoDose, incluindo nele: relacionamento entre tabelas, chaves estrangeira, chaves primárias, entidades e atributos 
+
+![ERD](docs/images/ERD.png)
 
 
 ## 🖥️ Telas do Painel
