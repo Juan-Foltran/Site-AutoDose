@@ -26,6 +26,17 @@ A API grava os dados em PostgreSQL. Ao registrar uma movimentação, verifica o 
 
 O firmware executado no dispensador está no repositório [Firmware-Autodose](https://github.com/Juan-Foltran/Firmware-Autodose). Este repositório contém o painel web e a API de acompanhamento.
 
+### Arquitetura do sistema
+
+- Arquitetura Iot
+
+![Arquitetura Iot](docs/images/Architeture-IoT.svg)
+
+- Arquitetura do Website
+
+![Arquitetura Website](docs/images/Architeture-site-autodose.svg)
+
+
 ## 🖥️ Telas do Painel
 
 As capturas abaixo mostram as telas do painel com dados de demonstração.
@@ -43,6 +54,7 @@ O gráfico resume as unidades registradas no histórico para os últimos 7 ou 30
 Na seção de movimentações recentes, cada registro mostra o medicamento, o compartimento, a quantidade, a data, o horário e o status.
 
 ![Movimentações recentes na visão geral](docs/images/visao-geral-movimentacoes.png)
+
 
 ### Medicamentos e horários
 
